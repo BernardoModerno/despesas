@@ -22,6 +22,10 @@ Registro das mudanças do projeto, no formato [Keep a Changelog](https://keepach
 - Painel do mês na página inicial: entradas, saídas, saldo, totais por categoria e filtro por mês (etapa 6).
 - Filtros opcionais na lista de lançamentos: por mês, por período e por tipo (etapa 7).
 - Gráficos no painel com Chart.js: saídas por categoria e entradas e saídas em 6 meses (etapa 8).
+- Saldo do resultado na lista de lançamentos, quando há filtro.
+- Menu com destaque da tela atual, recolhido no celular; título em cada aba e novo ícone (etapa 9).
+- Dados de exemplo em `db/seeds.rb` e `README.md` completo.
+- Páginas de erro em português.
 - Testes migrados do Minitest para o RSpec, com factories do FactoryBot.
 - Testes de tela no Chrome com Capybara e Cuprite, em `spec/features`.
 
@@ -30,6 +34,7 @@ Registro das mudanças do projeto, no formato [Keep a Changelog](https://keepach
 - Removidos o que não era usado: `jbuilder`, Active Storage e os arquivos de PWA.
 
 ### Corrigido
+- No celular, o botão "Sair" e os valores dos lançamentos não saem mais da tela.
 - As listas de seleção não crescem mais ao receber o foco, o que fazia o clique no botão se perder.
 - O campo de nome da categoria não ultrapassa mais o cartão.
 - `bin/setup` e `bin/ci` funcionam no Windows.

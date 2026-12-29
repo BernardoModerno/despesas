@@ -1,3 +1,4 @@
+- content_for :title, "Lançamentos"
 .d-flex.justify-content-between.align-items-center.mb-3
   %h1.page-title Lançamentos
   = link_to new_lancamento_path, class: "btn btn-primary" do
@@ -5,6 +6,13 @@
     Novo lançamento
 
 = render "filtro", filtro: @filtro, meses: @meses
+
+- if @saldo
+  -# Azul de propósito: verde e vermelho são das entradas e das saídas.
+  .card.mb-3#saldo-do-filtro
+    .card-body.d-flex.justify-content-between.align-items-center
+      .subheader Saldo do filtro
+      .h2.mb-0.text-primary= number_to_currency(@saldo)
 
 .card
   - if @lancamentos.empty?
@@ -15,17 +23,20 @@
       %table.table.table-vcenter.card-table
         %thead
           %tr
-            %th Data
+            %th.d-none.d-md-table-cell Data
             %th Descrição
-            %th Categoria
+            %th.d-none.d-md-table-cell Categoria
             %th.text-end Valor
             %th.text-end Ações
         %tbody
           - @lancamentos.each do |lancamento|
             %tr{id: dom_id(lancamento)}
-              %td= l(lancamento.data)
-              %td= lancamento.descricao
-              %td= lancamento.categoria.nome
+              %td.d-none.d-md-table-cell= l(lancamento.data)
+              %td
+                %span= lancamento.descricao
+                -# No celular, data e categoria vêm abaixo da descrição.
+                .small.text-secondary.d-md-none= "#{l(lancamento.data)} · #{lancamento.categoria.nome}"
+              %td.d-none.d-md-table-cell= lancamento.categoria.nome
               %td.text-end.text-nowrap{class: lancamento.entrada? ? "text-green" : "text-red"}
                 = number_to_currency(lancamento.entrada? ? lancamento.valor : -lancamento.valor)
               %td.text-end

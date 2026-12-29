@@ -69,6 +69,6 @@ Commit: `feat: gráficos no painel`
 
 ## Etapa 9: acabamento
 Commit: `chore: acabamento`
-- [ ] Estilo das telas
-- [ ] Dados de exemplo (`db/seeds.rb`)
-- [ ] `README.md` explicando como rodar
+- [x] Estilo das telas
+- [x] Dados de exemplo (`db/seeds.rb`)
+- [x] `README.md` explicando como rodar

@@ -3,19 +3,19 @@
     = render "shared/erros", registro: filtro
     = form_with url: lancamentos_path, method: :get do
       .row.g-3.align-items-end
-        .col-sm-6.col-lg-3
+        .col-6.col-lg-3
           = label_tag :mes, "Mês", class: "form-label"
           = select_tag :mes, options_for_select([ [ "Todos os meses", "todos" ] ] + meses.map { |mes| [ nome_do_mes(mes), mes.strftime("%Y-%m") ] }, filtro.mes&.strftime("%Y-%m") || "todos"), class: "form-select", data: { controller: "selecao" }
-        .col-sm-6.col-lg-2
+        .col-6.col-lg-2
           = label_tag :de, "De", class: "form-label"
           = text_field_tag :de, filtro.texto_de, inputmode: "numeric", placeholder: "dd/mm/aaaa", autocomplete: "off", class: "form-control", data: { controller: "data" }
-        .col-sm-6.col-lg-2
+        .col-6.col-lg-2
           = label_tag :ate, "Até", class: "form-label"
           = text_field_tag :ate, filtro.texto_ate, inputmode: "numeric", placeholder: "dd/mm/aaaa", autocomplete: "off", class: "form-control", data: { controller: "data" }
-        .col-sm-6.col-lg-2
+        .col-6.col-lg-2
           = label_tag :tipo, "Tipo", class: "form-label"
           = select_tag :tipo, options_for_select([ [ "Todos", "todos" ], [ "Entradas", "entrada" ], [ "Saídas", "saida" ] ], filtro.tipo || "todos"), class: "form-select", data: { controller: "selecao" }
-        .col-sm-6.col-lg-3
+        .col-12.col-lg-3
           .d-flex.gap-2
             = submit_tag "Filtrar", name: nil, class: "btn btn-primary"
             - if filtro.ativo?

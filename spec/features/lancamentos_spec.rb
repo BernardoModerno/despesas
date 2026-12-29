@@ -67,6 +67,7 @@ RSpec.describe "Lançamentos" do
     expect(page).not_to have_css("td", text: "Pagamento")
     expect(page).not_to have_css("td", text: "Padaria")
     expect(page).to have_field("De", with: "01/03/2026")
+    expect(page).to have_css("#saldo-do-filtro .text-primary", text: "-R$ 10,00")
 
     click_link "Limpar"
     expect(page).to have_css("td", text: "Padaria")

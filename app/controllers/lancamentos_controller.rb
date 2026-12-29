@@ -6,8 +6,9 @@ class LancamentosController < ApplicationController
     authorize Lancamento
     @filtro = FiltroDeLancamentos.new(**params.permit(:mes, :de, :ate, :tipo).to_h.symbolize_keys)
     @filtro.validate
-    @lancamentos = LancamentosFiltradosQuery.new(policy_scope(Lancamento), @filtro).call
-      .includes(:categoria).order(data: :desc, id: :desc)
+    filtrados = LancamentosFiltradosQuery.new(policy_scope(Lancamento), @filtro).call
+    @lancamentos = filtrados.includes(:categoria).order(data: :desc, id: :desc)
+    @saldo = SaldoReport.new(filtrados).saldo if @filtro.ativo?
     @meses = meses_do_filtro
   end
 

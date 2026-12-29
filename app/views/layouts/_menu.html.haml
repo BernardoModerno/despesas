@@ -1,0 +1,16 @@
+%header.navbar.navbar-expand-md{"x-data": "{ aberto: false }"}
+  .container-xl
+    %button.navbar-toggler{type: "button", "aria-label": "Menu", "aria-expanded": "false", "x-bind:aria-expanded": "aberto", "x-on:click": "aberto = !aberto"}
+      %span.navbar-toggler-icon
+    = link_to root_path, class: "navbar-brand me-auto me-md-3" do
+      %i.fa-solid.fa-wallet.me-2{"aria-hidden": "true"}
+      Despesas
+    .collapse.navbar-collapse{"x-bind:class": "{ show: aberto }"}
+      %ul.navbar-nav.me-auto
+        = item_do_menu "Painel", root_path, "chart-column", "painel"
+        = item_do_menu "Lançamentos", lancamentos_path, "right-left", "lancamentos"
+        = item_do_menu "Categorias", categorias_path, "tags", "categorias"
+      %ul.navbar-nav.align-items-md-center
+        = item_do_menu current_usuario.email, edit_usuario_registration_path, "user", "devise/registrations"
+        %li.nav-item.ms-md-2
+          = button_to "Sair", destroy_usuario_session_path, method: :delete, class: "btn btn-outline-secondary"

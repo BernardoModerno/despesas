@@ -25,8 +25,8 @@ RSpec.describe "Lançamentos" do
   it "lista somente os próprios lançamentos" do
     get lancamentos_path
 
-    assert_select "td", "Feira"
-    assert_select "td", { text: "Aluguel", count: 0 }
+    assert_select "td span", "Feira"
+    assert_select "td span", { text: "Aluguel", count: 0 }
   end
 
   it "oferece somente as próprias categorias" do
@@ -77,8 +77,8 @@ RSpec.describe "Lançamentos" do
   it "filtra sem mostrar os lançamentos de outra pessoa" do
     get lancamentos_path(tipo: "saida", de: "01/01/2000")
 
-    assert_select "td", "Feira"
-    assert_select "td", { text: "Aluguel", count: 0 }
+    assert_select "td span", "Feira"
+    assert_select "td span", { text: "Aluguel", count: 0 }
   end
 
   it "oferece no filtro somente os meses dos próprios lançamentos" do
@@ -89,6 +89,14 @@ RSpec.describe "Lançamentos" do
 
     assert_select "#mes option[value=?]", "2026-03"
     assert_select "#mes option[value=?]", "2025-07", count: 0
+  end
+
+  it "mostra o saldo somente quando há filtro" do
+    get lancamentos_path
+    assert_select "#saldo-do-filtro", count: 0
+
+    get lancamentos_path(tipo: "saida")
+    assert_select "#saldo-do-filtro .text-primary", "-R$ 10,00"
   end
 
   it "avisa sobre filtro inválido" do

@@ -32,6 +32,7 @@ O lançamento não tem campo de tipo: ele é entrada ou saída conforme a catego
 ## Filtros
 - O painel mostra um mês por vez.
 - A lista de lançamentos pode ser filtrada por mês, período e tipo. Todos são opcionais e se somam.
+- Com algum filtro, a lista mostra o saldo do resultado, em azul (verde e vermelho são das entradas e saídas).
 
 ## Gráficos
 No painel: saídas por categoria no mês escolhido e a comparação entre entradas e saídas de 6 meses, terminando no mês escolhido. Cada gráfico usa somente os dados do usuário logado.
