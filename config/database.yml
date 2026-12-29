@@ -1,0 +1,22 @@
+# Os valores vêm das variáveis de ambiente (arquivos .env e .env.test).
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  host: <%= ENV.fetch("PGHOST", "localhost") %>
+  port: <%= ENV.fetch("PGPORT", 5432) %>
+  username: <%= ENV.fetch("PGUSER", "postgres") %>
+  password: <%= ENV["PGPASSWORD"].to_s.to_json %>
+  max_connections: <%= ENV.fetch("RAILS_MAX_THREADS", 5) %>
+
+development:
+  <<: *default
+  database: despesas_development
+
+# Este banco é apagado e recriado a cada execução dos testes.
+test:
+  <<: *default
+  database: despesas_test
+
+production:
+  <<: *default
+  database: despesas_production

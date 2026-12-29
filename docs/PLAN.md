@@ -33,7 +33,8 @@ O lançamento não tem campo de tipo: ele é entrada ou saída conforme a catego
 - **Pundit além do Devise:** o Devise só confirma quem é a pessoa. O Pundit define o que ela pode acessar.
 - **`decimal` para dinheiro:** números de ponto flutuante geram erros de arredondamento.
 - **Inflexões em português:** o Rails calcula plurais pelas regras do inglês. Ele entende, por exemplo, que `categoria` já é plural. Por isso os plurais serão declarados à mão.
-- **Senha fora do código:** `config/database.yml` lê `PGPASSWORD` do ambiente.
+- **Senha fora do código:** `config/database.yml` lê `PGPASSWORD` do ambiente, carregado de `.env` e `.env.test`; `.env.example` é o modelo versionado.
+- **Sem `bootsnap`:** falha em caminhos com acento no Windows.
 
 ## Front-end
 Pacotes JavaScript gerenciados com pnpm e empacotados com esbuild. A lista de dependências preferidas e o papel de cada uma estão em `CLAUDE.md`.

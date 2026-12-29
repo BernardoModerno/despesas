@@ -1,0 +1,22 @@
+{
+  "name": "despesas",
+  "private": true,
+  "scripts": {
+    "build": "esbuild app/javascript/application.js --bundle --sourcemap --format=esm --outdir=app/assets/builds --loader:.woff2=file --loader:.ttf=file"
+  },
+  "dependencies": {
+    "@fortawesome/fontawesome-free": "^7.3.1",
+    "@hotwired/stimulus": "~3.2.2",
+    "@hotwired/turbo-rails": "~8.0.23",
+    "@rails/request.js": "~0.0.13",
+    "@tabler/core": "~1.8.6",
+    "alpine-turbo-drive-adapter": "~2.2.0",
+    "alpinejs": "~3.17.6",
+    "bootstrap": "^5.3.9",
+    "imask": "~7.6.1",
+    "tom-select": "~2.7.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

@@ -8,3 +8,14 @@ Registro das mudanças do projeto, no formato [Keep a Changelog](https://keepach
 - Documentação inicial: `CLAUDE.md`, plano, lista de tarefas e skill `nova-etapa` (etapa 1).
 - Definição do front-end: pnpm, esbuild e lista de dependências preferidas.
 - Definição dos processos de desenvolvimento: Foreman no Windows, com `Procfile.dev` compatível com Overmind.
+- Aplicação Rails 8.1 com PostgreSQL e views em HAML (etapa 2).
+- JavaScript com pnpm e esbuild; Tabler, Font Awesome, Turbo, Stimulus e Alpine.
+- Variáveis de ambiente em `.env`, `.env.test` e `.env.example`.
+- Idioma `pt-BR`, fuso de Brasília e página inicial provisória com teste.
+- Lefthook: estilo no commit; testes e segurança no push.
+
+### Corrigido
+- `bin/setup` e `bin/ci` funcionam no Windows.
+
+### Segurança
+- Removida a gem `image_processing`, que tinha vulnerabilidades críticas e não era usada.

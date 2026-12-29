@@ -1,0 +1,20 @@
+# Verificações automáticas do git. Instalar com: bundle exec lefthook install
+
+# No commit: rápido, só os arquivos Ruby que vão entrar.
+pre-commit:
+  jobs:
+    - name: rubocop
+      glob: "*.{rb,rake,ru}"
+      run: ruby bin/rubocop --force-exclusion {staged_files}
+
+# No push: testes e segurança do projeto inteiro.
+pre-push:
+  jobs:
+    - name: testes
+      run: ruby bin/rails test
+    - name: brakeman
+      run: ruby bin/brakeman --quiet --no-pager --exit-on-warn --exit-on-error
+    - name: auditoria de gems
+      run: ruby bin/bundler-audit
+    - name: auditoria de pacotes
+      run: pnpm audit

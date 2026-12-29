@@ -12,15 +12,17 @@ Commit: `docs: planejamento inicial`
 
 ## Etapa 2: projeto base
 Commit: `chore: cria app rails com postgres e haml`
-- [ ] Instalar o Rails 8
-- [ ] Testar a conexão com o PostgreSQL
-- [ ] Instalar o pnpm
-- [ ] Rodar `rails new` com esbuild, preservando os arquivos `.md`
-- [ ] Instalar as dependências preferidas com pnpm
-- [ ] Instalar o Foreman e criar o `Procfile.dev` (compatível com Overmind)
-- [ ] Configurar `database.yml` com `PGPASSWORD`
-- [ ] Adicionar `haml-rails` e converter o layout para HAML
-- [ ] Configurar idioma `pt-BR`
+- [x] Instalar o Rails 8
+- [x] Testar a conexão com o PostgreSQL
+- [x] Instalar o pnpm
+- [x] Rodar `rails new` com esbuild, preservando os arquivos `.md`
+- [x] Instalar as dependências preferidas com pnpm
+- [x] Instalar o Foreman e criar o `Procfile.dev` (compatível com Overmind)
+- [x] Configurar `database.yml` com `PGPASSWORD`
+- [x] Criar `.env`, `.env.test` e `.env.example` com `dotenv-rails`
+- [x] Adicionar `haml-rails` e converter o layout para HAML
+- [x] Configurar idioma `pt-BR`
+- [x] Configurar o Lefthook (verificações no commit e no push)
 
 ## Etapa 3: login
 Commit: `feat: autenticação com devise`

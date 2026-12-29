@@ -50,7 +50,8 @@ Dar preferência a estas dependências antes de adicionar outra biblioteca:
 - Toda consulta de dados parte do usuário logado (`policy_scope` ou `current_usuario`).
 
 ## Segurança
-- A senha do banco vem da variável de ambiente `PGPASSWORD`.
+- A senha do banco vem da variável `PGPASSWORD`, lida de `.env` (desenvolvimento) e `.env.test` (testes) pela gem `dotenv-rails`.
+- `.env` e `.env.test` nunca vão para o git. Toda variável nova entra em `.env.example`, sem o valor secreto.
 - Nunca escrever senhas em arquivos versionados.
 
 ## Comandos (disponíveis a partir da etapa 2)
@@ -58,7 +59,20 @@ No PowerShell, dentro da pasta do projeto:
 
 - `foreman start -f Procfile.dev`: inicia o servidor Rails (http://localhost:3000) e o esbuild juntos
 - `ruby bin/rails test`: roda os testes
+- `ruby bin/rails db:create`: cria os bancos (rodar antes da primeira migração)
 - `ruby bin/rails db:migrate`: aplica as mudanças no banco
+- `ruby bin/rubocop`: confere o estilo do código
+- `ruby bin/ci`: roda todas as verificações
+- `bundle exec lefthook install`: ativa os hooks do git (o `bin/setup` já faz isso)
+
+## Hooks do git (Lefthook)
+- No commit: RuboCop nos arquivos Ruby alterados.
+- No push: testes, Brakeman, auditoria de gems e de pacotes.
+- Não usar `--no-verify` para pular os hooks; corrigir a falha.
+
+## Cuidados no Windows
+- Não adicionar a gem `bootsnap`: ela falha em caminhos com acento, como `C:\Users\Usuário`.
+- Com o PostgreSQL em português, um banco inexistente aparece como "server closed the connection unexpectedly". Por isso `db:prepare` não cria o banco: use `db:create`.
 
 ## Regra de trabalho
 Uma etapa por vez. Ao terminar, parar e esperar. **Quem faz o commit é o dono do projeto**, nunca o Claude.
