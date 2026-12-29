@@ -50,3 +50,16 @@ gem "lefthook", ">= 2.3", group: :development, require: false
 
 gem "devise", ">= 5.0"
 gem "devise-i18n", ">= 1.16"
+
+gem "pundit", ">= 2.5"
+
+group :development, :test do
+  gem "rspec-rails"
+  gem "factory_bot_rails"
+end
+
+# Testes de tela num Chrome sem janela.
+group :test do
+  gem "capybara"
+  gem "cuprite"
+end

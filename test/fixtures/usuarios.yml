@@ -1,3 +1,0 @@
-um:
-  email: um@exemplo.com
-  encrypted_password: <%= Usuario.new.send(:password_digest, "senha123") %>

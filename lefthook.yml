@@ -11,7 +11,7 @@ pre-commit:
 pre-push:
   jobs:
     - name: testes
-      run: ruby bin/rails test
+      run: bundle exec rspec
     - name: brakeman
       run: ruby bin/brakeman --quiet --no-pager --exit-on-warn --exit-on-error
     - name: auditoria de gems

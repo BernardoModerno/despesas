@@ -16,6 +16,7 @@
         %header.navbar.navbar-expand-md
           .container-xl
             = link_to "Despesas", root_path, class: "navbar-brand"
+            = link_to "Categorias", categorias_path, class: "nav-link me-auto"
             .navbar-nav.flex-row.align-items-center.gap-3
               = link_to current_usuario.email, edit_usuario_registration_path, class: "nav-link"
               = button_to "Sair", destroy_usuario_session_path, method: :delete, class: "btn btn-outline-secondary"

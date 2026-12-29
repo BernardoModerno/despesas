@@ -10,9 +10,20 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_29_170245) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_29_172323) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "categorias", force: :cascade do |t|
+    t.string "nome", limit: 50, null: false
+    t.string "tipo", null: false
+    t.bigint "usuario_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index "usuario_id, tipo, lower((nome)::text)", name: "index_categorias_nome_unico", unique: true
+    t.index ["usuario_id"], name: "index_categorias_on_usuario_id"
+    t.check_constraint "tipo::text = ANY (ARRAY['entrada'::character varying, 'saida'::character varying]::text[])", name: "categorias_tipo_valido"
+  end
 
   create_table "usuarios", force: :cascade do |t|
     t.string "email", default: "", null: false
@@ -22,4 +33,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_29_170245) do
     t.datetime "updated_at", null: false
     t.index ["email"], name: "index_usuarios_on_email", unique: true
   end
+
+  add_foreign_key "categorias", "usuarios"
 end

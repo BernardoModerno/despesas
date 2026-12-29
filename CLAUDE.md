@@ -14,7 +14,8 @@ Aplicação web para cada pessoa registrar suas entradas e saídas de dinheiro, 
 - PostgreSQL 19, local, no Windows
 - Devise para autenticação (login)
 - Pundit para autorização (quem pode ver ou alterar o quê)
-- Minitest para testes
+- RSpec para testes, com FactoryBot para os dados (`spec/factories`); auxiliares em `spec/support`
+- Testes de tela em `spec/system`, com Capybara e Cuprite (precisa do Google Chrome instalado)
 - pnpm para pacotes JavaScript (não usar npm, yarn nem importmap)
 - `jsbundling-rails` com esbuild para empacotar JavaScript e CSS
 
@@ -58,7 +59,7 @@ Dar preferência a estas dependências antes de adicionar outra biblioteca:
 No PowerShell, dentro da pasta do projeto:
 
 - `foreman start` (Windows) ou `overmind start` (Linux): inicia o servidor Rails (http://localhost:3000) e o esbuild juntos
-- `ruby bin/rails test`: roda os testes
+- `bundle exec rspec`: roda os testes
 - `ruby bin/rails db:create`: cria os bancos (rodar antes da primeira migração)
 - `ruby bin/rails db:migrate`: aplica as mudanças no banco
 - `ruby bin/rubocop`: confere o estilo do código

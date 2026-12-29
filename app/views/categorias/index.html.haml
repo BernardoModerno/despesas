@@ -1,0 +1,30 @@
+.d-flex.justify-content-between.align-items-center.mb-3
+  %h1.page-title Categorias
+  = link_to new_categoria_path, class: "btn btn-primary" do
+    %i.fa-solid.fa-plus.me-2
+    Nova categoria
+
+.card
+  - if @categorias.empty?
+    .card-body
+      %p.text-secondary.mb-0 Nenhuma categoria cadastrada.
+  - else
+    .table-responsive
+      %table.table.table-vcenter.card-table
+        %thead
+          %tr
+            %th Nome
+            %th Tipo
+            %th.text-end Ações
+        %tbody
+          - @categorias.each do |categoria|
+            %tr{id: dom_id(categoria)}
+              %td= categoria.nome
+              %td
+                %span.badge{class: categoria.entrada? ? "bg-green-lt" : "bg-red-lt"}= nome_do_tipo(categoria.tipo)
+              %td.text-end
+                .btn-list.justify-content-end.flex-nowrap
+                  = link_to edit_categoria_path(categoria), class: "btn btn-outline-secondary btn-icon", title: "Editar", aria: { label: "Editar #{categoria.nome}" } do
+                    %i.fa-solid.fa-pen
+                  = button_to categoria_path(categoria), method: :delete, class: "btn btn-outline-danger btn-icon", title: "Excluir", aria: { label: "Excluir #{categoria.nome}" }, form: { data: { turbo_confirm: "Excluir a categoria #{categoria.nome}?" } } do
+                    %i.fa-solid.fa-trash

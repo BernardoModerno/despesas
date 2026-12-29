@@ -15,9 +15,14 @@ Registro das mudanças do projeto, no formato [Keep a Changelog](https://keepach
 - Lefthook: estilo no commit; testes e segurança no push.
 - `foreman start` e `overmind start` funcionam sem argumentos.
 - Login com Devise: cadastro, entrada, saída e edição da conta, com rotas e telas em português (etapa 3).
+- Categorias de entrada e saída: listar, criar, editar e excluir, cada usuário vendo somente as suas (etapa 4).
+- Permissões com Pundit.
+- Testes migrados do Minitest para o RSpec, com factories do FactoryBot.
+- Testes de tela no Chrome com Capybara e Cuprite.
 
 ### Corrigido
 - `bin/setup` e `bin/ci` funcionam no Windows.
+- O banco de testes é atualizado sozinho após uma migração também no Windows.
 
 ### Segurança
 - Removida a gem `image_processing`, que tinha vulnerabilidades críticas e não era usada.

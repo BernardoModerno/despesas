@@ -11,4 +11,4 @@ Requisitos: Ruby 4.0, Node 22, pnpm, PostgreSQL e Foreman (`gem install foreman`
 3. `ruby bin/rails db:create`
 4. `foreman start` (Windows) ou `overmind start` (Linux) e abra http://localhost:3000
 
-Testes: `ruby bin/rails test`
+Testes: `bundle exec rspec` (os testes de tela precisam do Google Chrome)

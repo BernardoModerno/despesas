@@ -1,0 +1,18 @@
+= form_with(model: categoria) do |f|
+  - if categoria.errors.any?
+    .alert.alert-danger{role: "alert"}
+      %ul.mb-0
+        - categoria.errors.full_messages.each do |mensagem|
+          %li= mensagem
+  .mb-3
+    = f.label :nome, class: "form-label"
+    = f.text_field :nome, autofocus: true, maxlength: 50, required: true, class: "form-control"
+  %fieldset.mb-3
+    %legend.form-label Tipo
+    - Categoria.tipos.each_key do |tipo|
+      %label.form-check.form-check-inline
+        = f.radio_button :tipo, tipo, class: "form-check-input"
+        %span.form-check-label= nome_do_tipo(tipo)
+  .d-flex.justify-content-between
+    = link_to "Cancelar", categorias_path, class: "btn btn-link"
+    = f.submit "Salvar", class: "btn btn-primary"

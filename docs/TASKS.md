@@ -33,10 +33,10 @@ Commit: `feat: autenticação com devise`
 
 ## Etapa 4: categorias
 Commit: `feat: categorias`
-- [ ] Modelo `Categoria` com validações
-- [ ] Telas para listar, criar, editar e excluir
-- [ ] Permissões com Pundit
-- [ ] Testes
+- [x] Modelo `Categoria` com validações
+- [x] Telas para listar, criar, editar e excluir
+- [x] Permissões com Pundit
+- [x] Testes
 
 ## Etapa 5: lançamentos
 Commit: `feat: lançamentos`

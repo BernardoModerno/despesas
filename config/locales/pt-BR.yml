@@ -2,7 +2,11 @@ pt-BR:
   activerecord:
     models:
       usuario: Usuário
+      categoria: Categoria
     attributes:
+      categoria:
+        nome: Nome
+        tipo: Tipo
       usuario:
         email: E-mail
         password: Senha
