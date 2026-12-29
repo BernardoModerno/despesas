@@ -1,0 +1,23 @@
+.d-flex.flex-wrap.gap-3.justify-content-between.align-items-center.mb-3
+  %h1.page-title= nome_do_mes(@resumo.mes)
+  .d-flex.gap-2.align-items-center
+    = link_to endereco_do_mes(@resumo.mes.prev_month), class: "btn btn-outline-secondary btn-icon", title: "Mês anterior", aria: { label: "Mês anterior" } do
+      %i.fa-solid.fa-chevron-left
+    = form_with url: root_path, method: :get, html: { "x-data": "" } do
+      = select_tag :mes, options_for_select(@resumo.meses.map { |mes| [ nome_do_mes(mes), mes.strftime("%Y-%m") ] }, @resumo.mes.strftime("%Y-%m")), class: "form-select", aria: { label: "Mês" }, data: { controller: "selecao" }, "x-on:change": "$el.form.requestSubmit()"
+    = link_to endereco_do_mes(@resumo.mes.next_month), class: "btn btn-outline-secondary btn-icon", title: "Próximo mês", aria: { label: "Próximo mês" } do
+      %i.fa-solid.fa-chevron-right
+
+.row.row-cards.mb-3
+  - [ [ "entradas", "Entradas", @resumo.total_entradas, "text-green" ], [ "saidas", "Saídas", @resumo.total_saidas, "text-red" ], [ "saldo", "Saldo", @resumo.saldo, cor_do_saldo(@resumo.saldo) ] ].each do |id, titulo, valor, cor|
+    .col-md-4
+      .card{id: "total-#{id}"}
+        .card-body
+          .subheader= titulo
+          .h1.mb-0{class: cor}= number_to_currency(valor)
+
+.row.row-cards
+  .col-md-6
+    = render "categorias", id: "entradas-por-categoria", titulo: "Entradas por categoria", totais: @resumo.entradas
+  .col-md-6
+    = render "categorias", id: "saidas-por-categoria", titulo: "Saídas por categoria", totais: @resumo.saidas

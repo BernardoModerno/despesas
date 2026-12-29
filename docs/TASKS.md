@@ -48,10 +48,10 @@ Commit: `feat: lançamentos`
 
 ## Etapa 6: painel
 Commit: `feat: painel mensal`
-- [ ] Total de entradas, saídas e saldo
-- [ ] Totais por categoria
-- [ ] Filtro por mês
-- [ ] Testes, incluindo `spec/queries` e `spec/reports` se as somas forem para classes próprias
+- [x] Total de entradas, saídas e saldo
+- [x] Totais por categoria
+- [x] Filtro por mês
+- [x] Testes, incluindo `spec/queries` e `spec/reports`
 
 ## Etapa 7: acabamento
 Commit: `chore: acabamento`

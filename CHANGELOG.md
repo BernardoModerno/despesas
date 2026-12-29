@@ -19,6 +19,7 @@ Registro das mudanças do projeto, no formato [Keep a Changelog](https://keepach
 - Permissões com Pundit.
 - Lançamentos: listar, criar, editar e excluir, com máscara de valor e data e busca na lista de categorias (etapa 5).
 - Categoria com lançamentos não pode ser excluída nem mudar de tipo.
+- Painel do mês na página inicial: entradas, saídas, saldo, totais por categoria e filtro por mês (etapa 6).
 - Testes migrados do Minitest para o RSpec, com factories do FactoryBot.
 - Testes de tela no Chrome com Capybara e Cuprite, em `spec/features`.
 

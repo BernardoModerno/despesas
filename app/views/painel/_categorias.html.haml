@@ -1,0 +1,13 @@
+.card{id: id}
+  .card-header
+    %h2.card-title= titulo
+  - if totais.empty?
+    .card-body
+      %p.text-secondary.mb-0 Nada neste mês.
+  - else
+    %table.table.table-vcenter.card-table
+      %tbody
+        - totais.each do |categoria|
+          %tr
+            %td= categoria.nome
+            %td.text-end.text-nowrap= number_to_currency(categoria.total)
