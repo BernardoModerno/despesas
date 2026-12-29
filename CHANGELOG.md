@@ -7,3 +7,4 @@ Registro das mudanças do projeto, no formato [Keep a Changelog](https://keepach
 ### Adicionado
 - Documentação inicial: `CLAUDE.md`, plano, lista de tarefas e skill `nova-etapa` (etapa 1).
 - Definição do front-end: pnpm, esbuild e lista de dependências preferidas.
+- Definição dos processos de desenvolvimento: Foreman no Windows, com `Procfile.dev` compatível com Overmind.

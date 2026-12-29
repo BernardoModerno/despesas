@@ -17,6 +17,7 @@ Commit: `chore: cria app rails com postgres e haml`
 - [ ] Instalar o pnpm
 - [ ] Rodar `rails new` com esbuild, preservando os arquivos `.md`
 - [ ] Instalar as dependências preferidas com pnpm
+- [ ] Instalar o Foreman e criar o `Procfile.dev` (compatível com Overmind)
 - [ ] Configurar `database.yml` com `PGPASSWORD`
 - [ ] Adicionar `haml-rails` e converter o layout para HAML
 - [ ] Configurar idioma `pt-BR`

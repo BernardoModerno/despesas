@@ -38,6 +38,9 @@ O lançamento não tem campo de tipo: ele é entrada ou saída conforme a catego
 ## Front-end
 Pacotes JavaScript gerenciados com pnpm e empacotados com esbuild. A lista de dependências preferidas e o papel de cada uma estão em `CLAUDE.md`.
 
+## Processos em desenvolvimento
+`Procfile.dev` define o servidor Rails e o esbuild. No Windows usamos o Foreman. O objetivo é usar o Overmind quando o desenvolvimento passar para Linux ou WSL2, porque ele depende do `tmux` e não roda direto no Windows. O mesmo `Procfile.dev` serve para os dois.
+
 ## Riscos
 - Ruby 4.0 no Windows: alguma gem pode falhar na instalação. Alternativas: Ruby 3.4 ou WSL.
 - PostgreSQL 19 é recente: pode ser preciso ajustar a versão da gem `pg`.
