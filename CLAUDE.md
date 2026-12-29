@@ -15,7 +15,7 @@ Aplicação web para cada pessoa registrar suas entradas e saídas de dinheiro, 
 - Devise para autenticação (login)
 - Pundit para autorização (quem pode ver ou alterar o quê)
 - RSpec para testes, com FactoryBot para os dados (`spec/factories`); auxiliares em `spec/support`
-- Testes de tela em `spec/system`, com Capybara e Cuprite (precisa do Google Chrome instalado)
+- Testes de tela em `spec/features`, com Capybara e Cuprite (precisa do Google Chrome instalado)
 - pnpm para pacotes JavaScript (não usar npm, yarn nem importmap)
 - `jsbundling-rails` com esbuild para empacotar JavaScript e CSS
 
@@ -49,6 +49,18 @@ Dar preferência a estas dependências antes de adicionar outra biblioteca:
 - Plurais definidos em `config/initializers/inflections.rb` e cobertos por testes.
 - Continuam em inglês os nomes que o Rails, o Devise e o Pundit esperam: `index`, `show`, `create`, `update`, `destroy`, `show?`, `email`, `created_at`.
 - Toda consulta de dados parte do usuário logado (`policy_scope` ou `current_usuario`).
+
+## Testes
+Cada etapa entrega os testes do que criou:
+
+- `spec/features`: os fluxos que a pessoa faz na tela.
+- `spec/models`: validações e regras dos modelos.
+- `spec/policies`: quem pode ver ou alterar o quê.
+- `spec/requests`: respostas, redirecionamentos e acesso a dados de outra pessoa.
+- `spec/queries`: quando houver consultas com lógica própria, em `app/queries`.
+- `spec/reports`: quando houver relatórios, em `app/reports`.
+
+Não criar pastas ou classes vazias: `queries` e `reports` só quando o projeto precisar.
 
 ## Segurança
 - A senha do banco vem da variável `PGPASSWORD`, lida de `.env` (desenvolvimento) e `.env.test` (testes) pela gem `dotenv-rails`.

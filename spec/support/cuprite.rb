@@ -12,17 +12,16 @@ Capybara.register_driver(:cuprite) do |app|
 end
 
 Capybara.server = :puma, { Silent: true }
+# Os testes de spec/features usam sempre o Chrome.
+Capybara.default_driver = :cuprite
+Capybara.javascript_driver = :cuprite
 # Encontra botões só com ícone pelo aria-label.
 Capybara.enable_aria_label = true
 
 RSpec.configure do |config|
-  config.before(:each, type: :system) do
-    driven_by :cuprite
-  end
-
   # Entrar direto, sem passar pela tela de login.
-  config.include Warden::Test::Helpers, type: :system
-  config.after(:each, type: :system) { Warden.test_reset! }
+  config.include Warden::Test::Helpers, type: :feature
+  config.after(:each, type: :feature) { Warden.test_reset! }
 
   # No Windows o processo não termina se o Chrome ficar aberto.
   config.after(:suite) do

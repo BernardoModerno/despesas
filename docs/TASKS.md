@@ -50,7 +50,7 @@ Commit: `feat: painel mensal`
 - [ ] Total de entradas, saídas e saldo
 - [ ] Totais por categoria
 - [ ] Filtro por mês
-- [ ] Testes
+- [ ] Testes, incluindo `spec/queries` e `spec/reports` se as somas forem para classes próprias
 
 ## Etapa 7: acabamento
 Commit: `chore: acabamento`

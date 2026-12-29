@@ -18,7 +18,7 @@ Registro das mudanças do projeto, no formato [Keep a Changelog](https://keepach
 - Categorias de entrada e saída: listar, criar, editar e excluir, cada usuário vendo somente as suas (etapa 4).
 - Permissões com Pundit.
 - Testes migrados do Minitest para o RSpec, com factories do FactoryBot.
-- Testes de tela no Chrome com Capybara e Cuprite.
+- Testes de tela no Chrome com Capybara e Cuprite, em `spec/features`.
 
 ### Corrigido
 - `bin/setup` e `bin/ci` funcionam no Windows.

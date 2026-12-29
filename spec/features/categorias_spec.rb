@@ -1,6 +1,6 @@
 require "rails_helper"
 
-RSpec.describe "Categorias no navegador" do
+RSpec.describe "Categorias" do
   let(:usuario) { create(:usuario) }
 
   it "entra pela tela de login e cria uma categoria" do
@@ -17,6 +17,19 @@ RSpec.describe "Categorias no navegador" do
 
     expect(page).to have_text("Categoria criada.")
     expect(page).to have_css("td", text: "Transporte")
+  end
+
+  it "edita uma categoria" do
+    create(:categoria, usuario: usuario, nome: "Mercado")
+    login_as usuario, scope: :usuario
+    visit categorias_path
+
+    click_link "Editar Mercado"
+    fill_in "Nome", with: "Feira"
+    click_button "Salvar"
+
+    expect(page).to have_text("Categoria atualizada.")
+    expect(page).to have_css("td", text: "Feira")
   end
 
   it "pede confirmação antes de excluir" do
