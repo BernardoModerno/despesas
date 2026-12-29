@@ -1,6 +1,8 @@
 require "capybara/rspec"
 require "capybara/cuprite"
 
+navegadores = []
+
 # Para ver o navegador durante o teste: defina HEADLESS=false.
 Capybara.register_driver(:cuprite) do |app|
   Capybara::Cuprite::Driver.new(app,
@@ -8,7 +10,7 @@ Capybara.register_driver(:cuprite) do |app|
     headless: ENV["HEADLESS"] != "false",
     process_timeout: 30,
     timeout: 15,
-    js_errors: true)
+    js_errors: true).tap { |navegador| navegadores << navegador }
 end
 
 Capybara.server = :puma, { Silent: true }
@@ -24,7 +26,5 @@ RSpec.configure do |config|
   config.after(:each, type: :feature) { Warden.test_reset! }
 
   # No Windows o processo não termina se o Chrome ficar aberto.
-  config.after(:suite) do
-    Capybara.send(:session_pool).each_value { |sessao| sessao.driver.quit if sessao.driver.respond_to?(:quit) }
-  end
+  config.after(:suite) { navegadores.each(&:quit) }
 end

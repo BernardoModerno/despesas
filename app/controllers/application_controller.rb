@@ -7,6 +7,11 @@ class ApplicationController < ActionController::Base
   # Toda página exige login, exceto as do próprio Devise.
   before_action :authenticate_usuario!, unless: :devise_controller?
 
+  # Rede de segurança: falha se uma ação esquecer de conferir a permissão
+  # ou de filtrar a lista pelo usuário.
+  after_action :verify_authorized, unless: -> { devise_controller? || action_name == "index" }
+  after_action :verify_policy_scoped, if: -> { !devise_controller? && action_name == "index" }
+
   rescue_from Pundit::NotAuthorizedError, with: :acesso_negado
 
   private

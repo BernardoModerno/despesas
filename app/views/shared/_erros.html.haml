@@ -1,0 +1,5 @@
+- if registro.errors.any?
+  .alert.alert-danger{role: "alert"}
+    %ul.mb-0
+      - registro.errors.full_messages.each do |mensagem|
+        %li= mensagem

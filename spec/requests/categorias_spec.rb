@@ -62,17 +62,23 @@ RSpec.describe "Categorias" do
     expect(response).to redirect_to(categorias_path)
   end
 
-  it "não acessa categoria de outro usuário" do
-    get categorias_path # grava a sessão antes das respostas 404
+  describe "categoria de outro usuário" do
+    it "não abre para edição" do
+      get edit_categoria_path(alheia)
 
-    get edit_categoria_path(alheia)
-    expect(response).to have_http_status(:not_found)
+      expect(response).to have_http_status(:not_found)
+    end
 
-    patch categoria_path(alheia), params: { categoria: { nome: "Invadida" } }
-    expect(response).to have_http_status(:not_found)
-    expect(alheia.reload.nome).to eq("Aluguel")
+    it "não é alterada" do
+      patch categoria_path(alheia), params: { categoria: { nome: "Invadida" } }
 
-    expect { delete categoria_path(alheia) }.not_to change(Categoria, :count)
-    expect(response).to have_http_status(:not_found)
+      expect(response).to have_http_status(:not_found)
+      expect(alheia.reload.nome).to eq("Aluguel")
+    end
+
+    it "não é excluída" do
+      expect { delete categoria_path(alheia) }.not_to change(Categoria, :count)
+      expect(response).to have_http_status(:not_found)
+    end
   end
 end

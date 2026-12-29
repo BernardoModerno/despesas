@@ -1,6 +1,5 @@
 class CategoriasController < ApplicationController
   before_action :carregar_categoria, only: [ :edit, :update, :destroy ]
-  after_action :verify_authorized
 
   def index
     authorize Categoria

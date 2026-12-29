@@ -1,9 +1,5 @@
 = form_with(model: categoria) do |f|
-  - if categoria.errors.any?
-    .alert.alert-danger{role: "alert"}
-      %ul.mb-0
-        - categoria.errors.full_messages.each do |mensagem|
-          %li= mensagem
+  = render "shared/erros", registro: categoria
   .mb-3
     = f.label :nome, class: "form-label"
     = f.text_field :nome, autofocus: true, maxlength: 50, required: true, class: "form-control"

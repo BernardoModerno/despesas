@@ -20,6 +20,10 @@ Registro das mudanças do projeto, no formato [Keep a Changelog](https://keepach
 - Testes migrados do Minitest para o RSpec, com factories do FactoryBot.
 - Testes de tela no Chrome com Capybara e Cuprite, em `spec/features`.
 
+### Alterado
+- Revisão de boas práticas: conferência do Pundit em todos os controllers, nomes dos tipos no arquivo de idioma, mensagens de erro em um só lugar e testes em ordem aleatória.
+- Removidos o que não era usado: `jbuilder`, Active Storage e os arquivos de PWA.
+
 ### Corrigido
 - `bin/setup` e `bin/ci` funcionam no Windows.
 - O banco de testes é atualizado sozinho após uma migração também no Windows.
