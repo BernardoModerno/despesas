@@ -14,6 +14,7 @@ Registro das mudanças do projeto, no formato [Keep a Changelog](https://keepach
 - Idioma `pt-BR`, fuso de Brasília e página inicial provisória com teste.
 - Lefthook: estilo no commit; testes e segurança no push.
 - `foreman start` e `overmind start` funcionam sem argumentos.
+- Login com Devise: cadastro, entrada, saída e edição da conta, com rotas e telas em português (etapa 3).
 
 ### Corrigido
 - `bin/setup` e `bin/ci` funcionam no Windows.

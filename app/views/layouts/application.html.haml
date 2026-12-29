@@ -12,7 +12,18 @@
     = javascript_include_tag "application", "data-turbo-track": "reload", type: "module"
   %body
     .page
+      - if usuario_signed_in?
+        %header.navbar.navbar-expand-md
+          .container-xl
+            = link_to "Despesas", root_path, class: "navbar-brand"
+            .navbar-nav.flex-row.align-items-center.gap-3
+              = link_to current_usuario.email, edit_usuario_registration_path, class: "nav-link"
+              = button_to "Sair", destroy_usuario_session_path, method: :delete, class: "btn btn-outline-secondary"
       .page-wrapper
         .page-body
           .container-xl
+            - if notice
+              .alert.alert-success{role: "alert"}= notice
+            - if alert
+              .alert.alert-danger{role: "alert"}= alert
             = yield

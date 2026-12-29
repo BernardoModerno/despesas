@@ -47,3 +47,6 @@ gem "rails-i18n", ">= 8.1"
 gem "dotenv-rails", ">= 3.2", groups: [ :development, :test ]
 
 gem "lefthook", ">= 2.3", group: :development, require: false
+
+gem "devise", ">= 5.0"
+gem "devise-i18n", ">= 1.16"

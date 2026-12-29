@@ -31,6 +31,7 @@ O lançamento não tem campo de tipo: ele é entrada ou saída conforme a catego
 
 ## Decisões e motivos
 - **Pundit além do Devise:** o Devise só confirma quem é a pessoa. O Pundit define o que ela pode acessar.
+- **Sem recuperação de senha por enquanto:** exige envio de e-mail; o módulo `:recoverable` entra quando houver.
 - **`decimal` para dinheiro:** números de ponto flutuante geram erros de arredondamento.
 - **Inflexões em português:** o Rails calcula plurais pelas regras do inglês. Ele entende, por exemplo, que `categoria` já é plural. Por isso os plurais serão declarados à mão.
 - **Senha fora do código:** `config/database.yml` lê `PGPASSWORD` do ambiente, carregado de `.env` e `.env.test`; `.env.example` é o modelo versionado.

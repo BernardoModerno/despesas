@@ -1,4 +1,6 @@
 Rails.application.routes.draw do
+  devise_for :usuarios, path: "",
+    path_names: { sign_in: "entrar", sign_out: "sair", registration: "cadastro", sign_up: "", edit: "editar" }
   get "up" => "rails/health#show", as: :rails_health_check
 
   root "inicio#index"

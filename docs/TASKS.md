@@ -26,10 +26,10 @@ Commit: `chore: cria app rails com postgres e haml`
 
 ## Etapa 3: login
 Commit: `feat: autenticação com devise`
-- [ ] Instalar o Devise e criar o modelo `Usuario`
-- [ ] Configurar as inflexões e testá-las
-- [ ] Criar as rotas `/cadastro`, `/entrar` e `/sair`
-- [ ] Criar as telas em HAML, com mensagens em português
+- [x] Instalar o Devise e criar o modelo `Usuario`
+- [x] Configurar as inflexões e testá-las
+- [x] Criar as rotas `/cadastro`, `/entrar` e `/sair`
+- [x] Criar as telas em HAML, com mensagens em português
 
 ## Etapa 4: categorias
 Commit: `feat: categorias`

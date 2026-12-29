@@ -1,0 +1,19 @@
+.container-tight
+  .card
+    .card-body
+      %h1.card-title Criar conta
+      = form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f|
+        = render "devise/shared/error_messages", resource: resource
+        .mb-3
+          = f.label :email, class: "form-label"
+          = f.email_field :email, autofocus: true, autocomplete: "email", class: "form-control"
+        .mb-3
+          = f.label :password, class: "form-label"
+          = f.password_field :password, autocomplete: "new-password", class: "form-control"
+        .mb-3
+          = f.label :password_confirmation, class: "form-label"
+          = f.password_field :password_confirmation, autocomplete: "new-password", class: "form-control"
+        = f.submit "Cadastrar", class: "btn btn-primary w-100"
+  .text-center.mt-3
+    Já tem conta?
+    = link_to "Entrar", new_session_path(resource_name)

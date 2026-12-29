@@ -2,6 +2,7 @@ require "test_helper"
 
 class InicioControllerTest < ActionDispatch::IntegrationTest
   test "mostra a página inicial em português" do
+    sign_in usuarios(:um)
     get root_url
 
     assert_response :success
