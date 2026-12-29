@@ -14,7 +14,9 @@ Commit: `docs: planejamento inicial`
 Commit: `chore: cria app rails com postgres e haml`
 - [ ] Instalar o Rails 8
 - [ ] Testar a conexão com o PostgreSQL
-- [ ] Rodar `rails new` preservando os arquivos `.md`
+- [ ] Instalar o pnpm
+- [ ] Rodar `rails new` com esbuild, preservando os arquivos `.md`
+- [ ] Instalar as dependências preferidas com pnpm
 - [ ] Configurar `database.yml` com `PGPASSWORD`
 - [ ] Adicionar `haml-rails` e converter o layout para HAML
 - [ ] Configurar idioma `pt-BR`

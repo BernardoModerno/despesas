@@ -35,6 +35,9 @@ O lançamento não tem campo de tipo: ele é entrada ou saída conforme a catego
 - **Inflexões em português:** o Rails calcula plurais pelas regras do inglês. Ele entende, por exemplo, que `categoria` já é plural. Por isso os plurais serão declarados à mão.
 - **Senha fora do código:** `config/database.yml` lê `PGPASSWORD` do ambiente.
 
+## Front-end
+Pacotes JavaScript gerenciados com pnpm e empacotados com esbuild. A lista de dependências preferidas e o papel de cada uma estão em `CLAUDE.md`.
+
 ## Riscos
 - Ruby 4.0 no Windows: alguma gem pode falhar na instalação. Alternativas: Ruby 3.4 ou WSL.
 - PostgreSQL 19 é recente: pode ser preciso ajustar a versão da gem `pg`.

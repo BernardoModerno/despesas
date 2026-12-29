@@ -15,6 +15,31 @@ Aplicação web para cada pessoa registrar suas entradas e saídas de dinheiro, 
 - Devise para autenticação (login)
 - Pundit para autorização (quem pode ver ou alterar o quê)
 - Minitest para testes
+- pnpm para pacotes JavaScript (não usar npm, yarn nem importmap)
+- `jsbundling-rails` com esbuild para empacotar JavaScript e CSS
+
+## Front-end
+Dar preferência a estas dependências antes de adicionar outra biblioteca:
+
+```json
+"dependencies": {
+  "@fortawesome/fontawesome-free": "^7.3.1",
+  "@hotwired/stimulus": "~3.2.2",
+  "@hotwired/turbo-rails": "~8.0.23",
+  "@rails/request.js": "~0.0.13",
+  "@tabler/core": "~1.8.6",
+  "alpine-turbo-drive-adapter": "~2.2.0",
+  "alpinejs": "~3.17.6",
+  "bootstrap": "^5.3.9",
+  "imask": "~7.6.1",
+  "tom-select": "~2.7.0"
+}
+```
+
+- Interface: Tabler, que já inclui os estilos do Bootstrap. Não importar o CSS do Bootstrap separadamente.
+- Ícones: Font Awesome.
+- Interações simples na própria tela: Alpine. Comportamentos reutilizáveis ou com bibliotecas: Stimulus.
+- Máscaras (valores e datas): IMask. Listas de seleção: Tom Select.
 
 ## Convenções de código
 - Modelos, tabelas, colunas, variáveis, métodos e rotas em português do Brasil.
