@@ -57,7 +57,7 @@ Dar preferência a estas dependências antes de adicionar outra biblioteca:
 ## Comandos (disponíveis a partir da etapa 2)
 No PowerShell, dentro da pasta do projeto:
 
-- `foreman start -f Procfile.dev`: inicia o servidor Rails (http://localhost:3000) e o esbuild juntos
+- `foreman start` (Windows) ou `overmind start` (Linux): inicia o servidor Rails (http://localhost:3000) e o esbuild juntos
 - `ruby bin/rails test`: roda os testes
 - `ruby bin/rails db:create`: cria os bancos (rodar antes da primeira migração)
 - `ruby bin/rails db:migrate`: aplica as mudanças no banco

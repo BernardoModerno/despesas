@@ -13,6 +13,7 @@ Registro das mudanças do projeto, no formato [Keep a Changelog](https://keepach
 - Variáveis de ambiente em `.env`, `.env.test` e `.env.example`.
 - Idioma `pt-BR`, fuso de Brasília e página inicial provisória com teste.
 - Lefthook: estilo no commit; testes e segurança no push.
+- `foreman start` e `overmind start` funcionam sem argumentos.
 
 ### Corrigido
 - `bin/setup` e `bin/ci` funcionam no Windows.
