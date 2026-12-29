@@ -33,6 +33,9 @@ O lançamento não tem campo de tipo: ele é entrada ou saída conforme a catego
 - O painel mostra um mês por vez.
 - A lista de lançamentos pode ser filtrada por mês, período e tipo. Todos são opcionais e se somam.
 
+## Gráficos
+No painel: saídas por categoria no mês escolhido e a comparação entre entradas e saídas de 6 meses, terminando no mês escolhido. Cada gráfico usa somente os dados do usuário logado.
+
 ## Decisões e motivos
 - **Pundit além do Devise:** o Devise só confirma quem é a pessoa. O Pundit define o que ela pode acessar.
 - **Sem recuperação de senha por enquanto:** exige envio de e-mail; o módulo `:recoverable` entra quando houver.

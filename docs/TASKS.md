@@ -60,7 +60,14 @@ Commit: `feat: filtros de lançamentos`
 - [x] Filtro por tipo (entrada ou saída)
 - [x] Testes
 
-## Etapa 8: acabamento
+## Etapa 8: gráficos
+Commit: `feat: gráficos no painel`
+- [x] Escolher a biblioteca de gráficos e registrar em `CLAUDE.md`
+- [x] Gráfico de saídas por categoria no mês escolhido
+- [x] Gráfico de entradas e saídas dos últimos 6 meses
+- [x] Testes
+
+## Etapa 9: acabamento
 Commit: `chore: acabamento`
 - [ ] Estilo das telas
 - [ ] Dados de exemplo (`db/seeds.rb`)

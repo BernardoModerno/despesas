@@ -32,6 +32,7 @@ Dar preferência a estas dependências antes de adicionar outra biblioteca:
   "alpine-turbo-drive-adapter": "~2.2.0",
   "alpinejs": "~3.17.6",
   "bootstrap": "^5.3.9",
+  "chart.js": "^4.6.4",
   "imask": "~7.6.1",
   "tom-select": "~2.7.0"
 }
@@ -41,6 +42,7 @@ Dar preferência a estas dependências antes de adicionar outra biblioteca:
 - Ícones: Font Awesome.
 - Interações simples na própria tela: Alpine. Comportamentos reutilizáveis ou com bibliotecas: Stimulus.
 - Máscaras (valores e datas): IMask. Listas de seleção: Tom Select.
+- Gráficos: Chart.js, por um controller do Stimulus, com os valores também disponíveis em tabela.
 
 ## Convenções de código
 - Modelos, tabelas, colunas, variáveis, métodos e rotas em português do Brasil.

@@ -1,0 +1,35 @@
+.row.row-cards.mb-3
+  .col-lg-5
+    .card.h-100{id: "grafico-saidas"}
+      .card-header
+        %h2.card-title Gráfico de saídas por categoria
+      .card-body
+        - if resumo.saidas.empty?
+          %p.text-secondary.mb-0 Nada neste mês.
+        - else
+          .position-relative{style: "height: #{altura_das_barras(resumo.saidas)}px"}
+            %canvas{role: "img", aria: { label: "Saídas por categoria. Os valores estão na tabela abaixo." }, data: { controller: "grafico", grafico_dados_value: dados_das_saidas(resumo).to_json, grafico_deitado_value: "true" }}
+  .col-lg-7
+    .card.h-100{id: "grafico-evolucao"}
+      .card-header
+        %h2.card-title Entradas e saídas em 6 meses
+      .card-body
+        - if evolucao.vazio?
+          %p.text-secondary.mb-0 Nada nestes meses.
+        - else
+          .position-relative{style: "height: 260px"}
+            %canvas{role: "img", aria: { label: "Entradas e saídas por mês. Os valores estão em Ver valores." }, data: { controller: "grafico", grafico_dados_value: dados_da_evolucao(evolucao).to_json }}
+          %details.mt-3
+            %summary Ver valores
+            %table.table.table-sm.mt-2.mb-0
+              %thead
+                %tr
+                  %th Mês
+                  %th.text-end Entradas
+                  %th.text-end Saídas
+              %tbody
+                - evolucao.meses.each do |linha|
+                  %tr
+                    %td= nome_do_mes(linha.mes)
+                    %td.text-end.text-nowrap= number_to_currency(linha.entradas)
+                    %td.text-end.text-nowrap= number_to_currency(linha.saidas)

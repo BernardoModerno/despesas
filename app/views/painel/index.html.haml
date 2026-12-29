@@ -16,6 +16,8 @@
           .subheader= titulo
           .h1.mb-0{class: cor}= number_to_currency(valor)
 
+= render "graficos", resumo: @resumo, evolucao: @evolucao
+
 .row.row-cards
   .col-md-6
     = render "categorias", id: "entradas-por-categoria", titulo: "Entradas por categoria", totais: @resumo.entradas

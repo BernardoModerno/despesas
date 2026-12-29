@@ -21,6 +21,7 @@ Registro das mudanças do projeto, no formato [Keep a Changelog](https://keepach
 - Categoria com lançamentos não pode ser excluída nem mudar de tipo.
 - Painel do mês na página inicial: entradas, saídas, saldo, totais por categoria e filtro por mês (etapa 6).
 - Filtros opcionais na lista de lançamentos: por mês, por período e por tipo (etapa 7).
+- Gráficos no painel com Chart.js: saídas por categoria e entradas e saídas em 6 meses (etapa 8).
 - Testes migrados do Minitest para o RSpec, com factories do FactoryBot.
 - Testes de tela no Chrome com Capybara e Cuprite, em `spec/features`.
 

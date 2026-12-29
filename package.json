@@ -13,6 +13,7 @@
     "alpine-turbo-drive-adapter": "~2.2.0",
     "alpinejs": "~3.17.6",
     "bootstrap": "^5.3.9",
+    "chart.js": "^4.6.4",
     "imask": "~7.6.1",
     "tom-select": "~2.7.0"
   },

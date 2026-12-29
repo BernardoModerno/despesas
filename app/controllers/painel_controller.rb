@@ -1,6 +1,10 @@
 class PainelController < ApplicationController
   def index
-    @resumo = ResumoMensalReport.new(policy_scope(Lancamento), mes_escolhido)
+    lancamentos = policy_scope(Lancamento)
+    mes = mes_escolhido
+
+    @resumo = ResumoMensalReport.new(lancamentos, mes)
+    @evolucao = EvolucaoMensalReport.new(lancamentos, mes)
   end
 
   private
