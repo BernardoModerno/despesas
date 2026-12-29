@@ -29,7 +29,7 @@ class ResumoMensalReport
 
   # Meses para o filtro: os que têm lançamentos, o atual e o escolhido.
   def meses
-    com_lancamentos = @lancamentos.distinct.pluck(Arel.sql("date_trunc('month', data)::date"))
+    com_lancamentos = MesesComLancamentosQuery.new(@lancamentos).call
 
     (com_lancamentos | [ Date.current.beginning_of_month, mes ]).sort.reverse
   end

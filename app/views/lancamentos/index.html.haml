@@ -4,10 +4,12 @@
     %i.fa-solid.fa-plus.me-2
     Novo lançamento
 
+= render "filtro", filtro: @filtro, meses: @meses
+
 .card
   - if @lancamentos.empty?
     .card-body
-      %p.text-secondary.mb-0 Nenhum lançamento cadastrado.
+      %p.text-secondary.mb-0= @filtro.ativo? ? "Nenhum lançamento com esses filtros." : "Nenhum lançamento cadastrado."
   - else
     .table-responsive
       %table.table.table-vcenter.card-table

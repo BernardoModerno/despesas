@@ -4,6 +4,8 @@ class Lancamento < ApplicationRecord
   # "1.234,56" ou "1.234": o ponto separa milhares.
   VALOR_BRASILEIRO = /\A-?(\d+|\d{1,3}(\.\d{3})+),\d*\z|\A-?\d{1,3}(\.\d{3})+\z/
   DATA_BRASILEIRA = %r{\A(\d{2})/(\d{2})/(\d{4})\z}
+  # aaaa-mm, como o mês vai no endereço.
+  MES_NO_ENDERECO = /\A([12]\d{3})-(0[1-9]|1[0-2])\z/
 
   belongs_to :usuario
   belongs_to :categoria
@@ -17,6 +19,12 @@ class Lancamento < ApplicationRecord
   validates :data, presence: true, unless: :data_invalida?
   validate :data_existe
   validate :categoria_do_mesmo_usuario
+
+  # Primeiro dia do mês, ou nil se o texto não for um mês.
+  def self.ler_mes(texto)
+    partes = texto.to_s.match(MES_NO_ENDERECO)
+    Date.new(partes[1].to_i, partes[2].to_i) if partes
+  end
 
   def valor=(valor)
     valor = valor.strip.delete(".").tr(",", ".") if valor.is_a?(String) && valor.strip.match?(VALOR_BRASILEIRO)

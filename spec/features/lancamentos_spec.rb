@@ -50,6 +50,41 @@ RSpec.describe "Lançamentos" do
     expect(page).to have_css("td", text: "2.500,75")
   end
 
+  it "filtra por período e por tipo, e limpa o filtro" do
+    salario = create(:categoria, :entrada, usuario: usuario, nome: "Salário")
+    create(:lancamento, usuario: usuario, categoria: salario, descricao: "Pagamento", data: "2026-03-05")
+    create(:lancamento, usuario: usuario, categoria: categoria, descricao: "Feira", data: "2026-03-10")
+    create(:lancamento, usuario: usuario, categoria: categoria, descricao: "Padaria", data: "2026-01-10")
+    visit lancamentos_path
+
+    fill_in "De", with: "01032026"
+    fill_in "Até", with: "31032026"
+    find("#tipo + .ts-wrapper .ts-control").click
+    find("#tipo-ts-dropdown .option", text: "Saídas").click
+    click_button "Filtrar"
+
+    expect(page).to have_css("td", text: "Feira")
+    expect(page).not_to have_css("td", text: "Pagamento")
+    expect(page).not_to have_css("td", text: "Padaria")
+    expect(page).to have_field("De", with: "01/03/2026")
+
+    click_link "Limpar"
+    expect(page).to have_css("td", text: "Padaria")
+  end
+
+  it "filtra por um mês escolhido na lista" do
+    create(:lancamento, usuario: usuario, categoria: categoria, descricao: "Feira", data: "2026-03-10")
+    create(:lancamento, usuario: usuario, categoria: categoria, descricao: "Padaria", data: "2026-01-10")
+    visit lancamentos_path
+
+    find("#mes + .ts-wrapper .ts-control").click
+    find("#mes-ts-dropdown .option", text: "Março de 2026").click
+    click_button "Filtrar"
+
+    expect(page).to have_css("td", text: "Feira")
+    expect(page).not_to have_css("td", text: "Padaria")
+  end
+
   it "exclui depois de confirmar" do
     create(:lancamento, usuario: usuario, categoria: categoria, descricao: "Feira")
     visit lancamentos_path

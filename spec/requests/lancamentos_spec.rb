@@ -74,6 +74,30 @@ RSpec.describe "Lançamentos" do
     expect(flash[:alert]).to eq("Esta categoria tem lançamentos e não pode ser excluída.")
   end
 
+  it "filtra sem mostrar os lançamentos de outra pessoa" do
+    get lancamentos_path(tipo: "saida", de: "01/01/2000")
+
+    assert_select "td", "Feira"
+    assert_select "td", { text: "Aluguel", count: 0 }
+  end
+
+  it "oferece no filtro somente os meses dos próprios lançamentos" do
+    lancamento.update!(data: "2026-03-10")
+    alheio.update!(data: "2025-07-10")
+
+    get lancamentos_path
+
+    assert_select "#mes option[value=?]", "2026-03"
+    assert_select "#mes option[value=?]", "2025-07", count: 0
+  end
+
+  it "avisa sobre filtro inválido" do
+    get lancamentos_path(de: "31/02/2026")
+
+    expect(response).to have_http_status(:ok)
+    assert_select ".alert li", "Data inicial não é uma data válida"
+  end
+
   describe "lançamento de outro usuário" do
     it "não abre para edição" do
       get edit_lancamento_path(alheio)

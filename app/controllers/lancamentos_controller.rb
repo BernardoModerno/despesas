@@ -4,7 +4,11 @@ class LancamentosController < ApplicationController
 
   def index
     authorize Lancamento
-    @lancamentos = policy_scope(Lancamento).includes(:categoria).order(data: :desc, id: :desc)
+    @filtro = FiltroDeLancamentos.new(**params.permit(:mes, :de, :ate, :tipo).to_h.symbolize_keys)
+    @filtro.validate
+    @lancamentos = LancamentosFiltradosQuery.new(policy_scope(Lancamento), @filtro).call
+      .includes(:categoria).order(data: :desc, id: :desc)
+    @meses = meses_do_filtro
   end
 
   def new
@@ -45,6 +49,12 @@ class LancamentosController < ApplicationController
   def carregar_lancamento
     @lancamento = policy_scope(Lancamento).find(params.expect(:id))
     authorize @lancamento
+  end
+
+  # Os meses com lançamentos e o escolhido, do mais novo ao mais antigo.
+  def meses_do_filtro
+    meses = MesesComLancamentosQuery.new(policy_scope(Lancamento)).call
+    (meses | [ @filtro.mes ].compact).sort.reverse
   end
 
   def carregar_categorias

@@ -37,3 +37,17 @@ pt-BR:
               invalid: não é uma data válida
             categoria:
               de_outro_usuario: não pertence à sua conta
+  activemodel:
+    attributes:
+      filtro_de_lancamentos:
+        de: Data inicial
+        ate: Data final
+    errors:
+      models:
+        filtro_de_lancamentos:
+          attributes:
+            de:
+              invalid: não é uma data válida
+            ate:
+              invalid: não é uma data válida
+              antes_do_inicio: é anterior à data inicial

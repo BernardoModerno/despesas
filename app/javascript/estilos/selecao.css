@@ -1,0 +1,12 @@
+/*
+ * Sem isto o campo de busca do Tom Select vai para uma segunda linha quando
+ * recebe o foco. O campo cresce e empurra o que está em volta: o clique no
+ * botão "Filtrar" se perdia.
+ */
+.ts-wrapper.single .ts-control {
+  flex-wrap: nowrap;
+}
+
+.ts-wrapper.single .ts-control > input {
+  min-width: 0;
+}

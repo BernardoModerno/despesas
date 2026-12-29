@@ -29,6 +29,10 @@ O lançamento não tem campo de tipo: ele é entrada ou saída conforme a catego
 - `/lancamentos`, `/lancamentos/novo`, `/lancamentos/1/editar`
 - `/` (painel do mês)
 
+## Filtros
+- O painel mostra um mês por vez.
+- A lista de lançamentos pode ser filtrada por mês, período e tipo. Todos são opcionais e se somam.
+
 ## Decisões e motivos
 - **Pundit além do Devise:** o Devise só confirma quem é a pessoa. O Pundit define o que ela pode acessar.
 - **Sem recuperação de senha por enquanto:** exige envio de e-mail; o módulo `:recoverable` entra quando houver.

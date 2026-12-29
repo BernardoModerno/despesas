@@ -53,7 +53,14 @@ Commit: `feat: painel mensal`
 - [x] Filtro por mês
 - [x] Testes, incluindo `spec/queries` e `spec/reports`
 
-## Etapa 7: acabamento
+## Etapa 7: filtros dos lançamentos
+Commit: `feat: filtros de lançamentos`
+- [x] Filtro opcional por mês
+- [x] Filtro por período (data inicial e final)
+- [x] Filtro por tipo (entrada ou saída)
+- [x] Testes
+
+## Etapa 8: acabamento
 Commit: `chore: acabamento`
 - [ ] Estilo das telas
 - [ ] Dados de exemplo (`db/seeds.rb`)
