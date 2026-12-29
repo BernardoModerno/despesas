@@ -1,0 +1,40 @@
+# Plano do projeto
+
+## Objetivo
+Controlar despesas pessoais: registrar entradas e saídas, organizar por categoria e acompanhar o saldo do mês. Cada usuário vê somente os próprios dados.
+
+## Modelo de dados
+
+### Usuario (criado pelo Devise)
+- `email` e senha
+- tem muitas categorias e muitos lançamentos
+
+### Categoria
+- `nome`: por exemplo, Salário, Mercado, Transporte
+- `tipo`: `entrada` ou `saida`
+- `usuario_id`: dono da categoria
+
+### Lancamento
+- `descricao`
+- `valor`: `decimal(12,2)`, sempre maior que zero
+- `data`
+- `categoria_id`
+- `usuario_id`: dono do lançamento
+
+O lançamento não tem campo de tipo: ele é entrada ou saída conforme a categoria.
+
+## Rotas previstas
+- `/cadastro`, `/entrar`, `/sair`
+- `/categorias`, `/categorias/nova`, `/categorias/1/editar`
+- `/lancamentos`, `/lancamentos/novo`, `/lancamentos/1/editar`
+- `/` (painel do mês)
+
+## Decisões e motivos
+- **Pundit além do Devise:** o Devise só confirma quem é a pessoa. O Pundit define o que ela pode acessar.
+- **`decimal` para dinheiro:** números de ponto flutuante geram erros de arredondamento.
+- **Inflexões em português:** o Rails calcula plurais pelas regras do inglês. Ele entende, por exemplo, que `categoria` já é plural. Por isso os plurais serão declarados à mão.
+- **Senha fora do código:** `config/database.yml` lê `PGPASSWORD` do ambiente.
+
+## Riscos
+- Ruby 4.0 no Windows: alguma gem pode falhar na instalação. Alternativas: Ruby 3.4 ou WSL.
+- PostgreSQL 19 é recente: pode ser preciso ajustar a versão da gem `pg`.
