@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_29_172323) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_29_182810) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -25,6 +25,20 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_29_172323) do
     t.check_constraint "tipo::text = ANY (ARRAY['entrada'::character varying, 'saida'::character varying]::text[])", name: "categorias_tipo_valido"
   end
 
+  create_table "lancamentos", force: :cascade do |t|
+    t.string "descricao", limit: 100, null: false
+    t.decimal "valor", precision: 12, scale: 2, null: false
+    t.date "data", null: false
+    t.bigint "categoria_id", null: false
+    t.bigint "usuario_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["categoria_id"], name: "index_lancamentos_on_categoria_id"
+    t.index ["usuario_id", "data"], name: "index_lancamentos_on_usuario_id_and_data"
+    t.index ["usuario_id"], name: "index_lancamentos_on_usuario_id"
+    t.check_constraint "valor > 0::numeric", name: "lancamentos_valor_positivo"
+  end
+
   create_table "usuarios", force: :cascade do |t|
     t.string "email", default: "", null: false
     t.string "encrypted_password", default: "", null: false
@@ -35,4 +49,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_29_172323) do
   end
 
   add_foreign_key "categorias", "usuarios"
+  add_foreign_key "lancamentos", "categorias"
+  add_foreign_key "lancamentos", "usuarios"
 end

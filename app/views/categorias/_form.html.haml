@@ -2,7 +2,7 @@
   = render "shared/erros", registro: categoria
   .mb-3
     = f.label :nome, class: "form-label"
-    = f.text_field :nome, autofocus: true, maxlength: 50, required: true, class: "form-control"
+    = f.text_field :nome, autofocus: true, maxlength: 50, size: nil, required: true, class: "form-control"
   %fieldset.mb-3
     %legend.form-label Tipo
     - Categoria.tipos.each_key do |tipo|

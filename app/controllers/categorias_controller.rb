@@ -34,8 +34,11 @@ class CategoriasController < ApplicationController
   end
 
   def destroy
-    @categoria.destroy!
-    redirect_to categorias_path, notice: "Categoria excluída.", status: :see_other
+    if @categoria.destroy
+      redirect_to categorias_path, notice: "Categoria excluída.", status: :see_other
+    else
+      redirect_to categorias_path, alert: @categoria.errors.full_messages.to_sentence, status: :see_other
+    end
   end
 
   private

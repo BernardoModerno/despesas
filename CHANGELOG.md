@@ -17,6 +17,8 @@ Registro das mudanças do projeto, no formato [Keep a Changelog](https://keepach
 - Login com Devise: cadastro, entrada, saída e edição da conta, com rotas e telas em português (etapa 3).
 - Categorias de entrada e saída: listar, criar, editar e excluir, cada usuário vendo somente as suas (etapa 4).
 - Permissões com Pundit.
+- Lançamentos: listar, criar, editar e excluir, com máscara de valor e data e busca na lista de categorias (etapa 5).
+- Categoria com lançamentos não pode ser excluída nem mudar de tipo.
 - Testes migrados do Minitest para o RSpec, com factories do FactoryBot.
 - Testes de tela no Chrome com Capybara e Cuprite, em `spec/features`.
 
@@ -25,6 +27,7 @@ Registro das mudanças do projeto, no formato [Keep a Changelog](https://keepach
 - Removidos o que não era usado: `jbuilder`, Active Storage e os arquivos de PWA.
 
 ### Corrigido
+- O campo de nome da categoria não ultrapassa mais o cartão.
 - `bin/setup` e `bin/ci` funcionam no Windows.
 - O banco de testes é atualizado sozinho após uma migração também no Windows.
 

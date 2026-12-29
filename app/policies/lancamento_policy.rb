@@ -1,0 +1,2 @@
+class LancamentoPolicy < RegistroDoUsuarioPolicy
+end

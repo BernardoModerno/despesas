@@ -46,3 +46,21 @@ RSpec.describe Categoria do
     expect { usuario.destroy! }.to change(described_class, :count).by(-2)
   end
 end
+
+RSpec.describe Categoria, "com lançamentos" do
+  let(:categoria) { create(:lancamento).categoria }
+
+  it "não pode ser excluída" do
+    expect(categoria.destroy).to be(false)
+    expect(categoria.errors.full_messages).to contain_exactly("Esta categoria tem lançamentos e não pode ser excluída.")
+  end
+
+  it "não pode mudar de tipo" do
+    expect(categoria.update(tipo: "entrada")).to be(false)
+    expect(categoria.errors).to include(:tipo)
+  end
+
+  it "pode mudar de nome" do
+    expect(categoria.update(nome: "Outro nome")).to be(true)
+  end
+end

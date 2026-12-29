@@ -21,7 +21,7 @@ Controlar despesas pessoais: registrar entradas e saídas, organizar por categor
 - `categoria_id`
 - `usuario_id`: dono do lançamento
 
-O lançamento não tem campo de tipo: ele é entrada ou saída conforme a categoria.
+O lançamento não tem campo de tipo: ele é entrada ou saída conforme a categoria. Por isso uma categoria com lançamentos não pode ser excluída nem mudar de tipo.
 
 ## Rotas previstas
 - `/cadastro`, `/entrar`, `/sair`

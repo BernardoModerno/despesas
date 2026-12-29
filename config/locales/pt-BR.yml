@@ -3,6 +3,7 @@ pt-BR:
     models:
       usuario: Usuário
       categoria: Categoria
+      lancamento: Lançamento
     attributes:
       categoria:
         nome: Nome
@@ -10,9 +11,29 @@ pt-BR:
       categoria/tipos:
         entrada: Entrada
         saida: Saída
+      lancamento:
+        descricao: Descrição
+        valor: Valor
+        data: Data
+        categoria: Categoria
       usuario:
         email: E-mail
         password: Senha
         password_confirmation: Confirmação da senha
         current_password: Senha atual
         remember_me: Lembrar de mim
+    errors:
+      models:
+        categoria:
+          attributes:
+            base:
+              restrict_dependent_destroy:
+                has_many: Esta categoria tem lançamentos e não pode ser excluída.
+            tipo:
+              em_uso: não pode mudar porque a categoria tem lançamentos
+        lancamento:
+          attributes:
+            data:
+              invalid: não é uma data válida
+            categoria:
+              de_outro_usuario: não pertence à sua conta

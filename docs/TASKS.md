@@ -40,10 +40,11 @@ Commit: `feat: categorias`
 
 ## Etapa 5: lançamentos
 Commit: `feat: lançamentos`
-- [ ] Modelo `Lancamento` com validações
-- [ ] Telas para listar, criar, editar e excluir
-- [ ] Permitir somente categorias do próprio usuário
-- [ ] Testes
+- [x] Modelo `Lancamento` com validações
+- [x] Telas para listar, criar, editar e excluir
+- [x] Permitir somente categorias do próprio usuário
+- [x] Bloquear exclusão e troca de tipo de categoria em uso
+- [x] Testes
 
 ## Etapa 6: painel
 Commit: `feat: painel mensal`
